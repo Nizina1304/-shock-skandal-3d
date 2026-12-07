@@ -41,7 +41,7 @@
       <a href="#info" class="nav-link" data-nav="info">Wysyłka i płatności</a>
       <a href="#kontakt" class="nav-link" data-nav="kontakt">Kontakt</a>
     </nav>
-    <a class="head-cta" href="https://shock-skandal.com/collections/nowosci" target="_blank" rel="noopener">SKLEP ONLINE&nbsp;↗</a>
+    <a class="head-cta" href="#kolekcje">PRZEGLĄDAJ KOLEKCJĘ</a>
   </header>
 
   <!-- pasek ogłoszeń -->
@@ -63,7 +63,7 @@
       <span class="line"><em>SHOCK</em></span>
       <span class="line"><em>&amp;</em> SKANDAL</span>
     </h1>
-    <p class="hero-sub">Nowa kolekcja <strong>EVENT &amp; CHRISTMAS</strong> — przewiń w głąb butika i&nbsp;przejdź się wzdłuż wieszaków.</p>
+    <p class="hero-sub">Nowa kolekcja <strong>EVENT &amp; CHRISTMAS</strong> — ubrania wiszą poziomo, po szerokości butika. Najedź, aby zobaczyć modelkę.</p>
     <div class="hero-cue" aria-hidden="true">
       <span class="cue-mouse"></span>
       <span class="cue-txt">SCROLLUJ W GŁĄB</span>
@@ -102,7 +102,7 @@
         <div class="modal-row"><span class="modal-lbl">ROZMIARY</span><p id="mSizes" class="modal-sizes">—</p></div>
         <div class="modal-row"><span class="modal-lbl">MATERIAŁ</span><p id="mMat">—</p></div>
         <div class="modal-row"><span class="modal-lbl">WYSYŁKA</span><p>1–4 dni robocze · paczkomat lub kurier · zwrot 14 dni</p></div>
-        <a class="modal-buy" id="mLink" href="#" target="_blank" rel="noopener">ZOBACZ I KUP W SKLEPIE&nbsp;↗</a>
+        <a class="modal-buy" id="mLink" href="#">ZAPYTAJ O TEN PRODUKT&nbsp;✉</a>
         <p class="modal-pay">Przelewy24 · BLIK · Visa · Mastercard · Apple Pay</p>
       </div>
     </div>
@@ -134,7 +134,7 @@
         <h2 class="sec-title">Wyprzedaż do <em>−50%</em></h2>
       </div>
       <div class="sale-grid" id="saleGrid"></div>
-      <a class="btn-ghost" href="https://shock-skandal.com/collections/sale-do-70" target="_blank" rel="noopener">ZOBACZ CAŁĄ WYPRZEDAŻ ↗</a>
+      <a class="btn-ghost" href="#kontakt">PYTANIA? NAPISZ DO NAS</a>
     </section>
 
     <!-- INFO -->
@@ -171,11 +171,11 @@
       <img src="https://shock-skandal.com/cdn/shop/files/47AB924A-22FA-43D6-9B2E-9E395CE9D95B_a34d821d-7e6f-4142-9750-179d43f29f51.jpg?v=1630588119&width=900" alt="Shock &amp; Skandal — Fashion" class="foot-logo" />
       <p class="foot-claim">Butik z odzieżą dla Kobiet · Najnowsze trendy modowe</p>
       <nav class="foot-nav">
-        <a href="https://shock-skandal.com/collections/nowosci" target="_blank" rel="noopener">Nowości</a>
-        <a href="https://shock-skandal.com/collections" target="_blank" rel="noopener">Wszystkie kolekcje</a>
-        <a href="https://shock-skandal.com/policies/refund-policy" target="_blank" rel="noopener">Zwroty i reklamacje</a>
-        <a href="https://shock-skandal.com/policies/privacy-policy" target="_blank" rel="noopener">Polityka prywatności</a>
-        <a href="https://shock-skandal.com/policies/terms-of-service" target="_blank" rel="noopener">Regulamin sklepu</a>
+        <a href="#galeria">Nowości</a>
+        <a href="#kolekcje">Kolekcje</a>
+        <a href="#sale">Wyprzedaż</a>
+        <a href="#info">Wysyłka i płatności</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
       <p class="foot-copy">© <span id="year"></span> Shock &amp; Skandal · SHOCK P.H. · 58-309 Wałbrzych · Projekt koncepcyjny 3D</p>
     </footer>
@@ -211,12 +211,12 @@
         {t:'Torebki', e:'👜', u:'https://shock-skandal.com/collections/torebki', d:'Na wieczór i na co dzień'}
       ];
       document.getElementById('collGrid').innerHTML = coll.map((c,i)=>`
-        <a class="coll-card reveal" href="${c.u}" target="_blank" rel="noopener" style="--d:${i*0.06}s">
+        <article class="coll-card reveal" style="--d:${i*0.06}s">
           <span class="coll-emoji">${c.e}</span>
           <span class="coll-name">${c.t}</span>
           <span class="coll-desc">${c.d}</span>
-          <span class="coll-go">ZOBACZ ↗</span>
-        </a>`).join('');
+          <span class="coll-go">DOSTĘPNE W BUTIKU</span>
+        </article>`).join('');
 
       const sale = [
         {t:'Spodnie jeansowe MOM FIT RIFFE / NIEBIESKIE', w:'139,90 zł', n:'99,90 zł'},
@@ -231,12 +231,12 @@
       document.getElementById('saleGrid').innerHTML = sale.map((s,i)=>{
         const n=parseFloat(s.n.replace(',','.')), w=parseFloat(s.w.replace(',','.'));
         const off=Math.round((1-n/w)*100);
-        return `<a class="sale-card reveal" href="https://shock-skandal.com/collections/wyprzedaz-do-50" target="_blank" rel="noopener" style="--d:${i*0.05}s">
+        return `<article class="sale-card reveal" style="--d:${i*0.05}s">
           <span class="sale-off">−${off}%</span>
           <span class="sale-name">${s.t}</span>
           <span class="sale-prices"><s>${s.w}</s><b>${s.n}</b></span>
           <span class="sale-badge">SALE</span>
-        </a>`}).join('');
+        </article>`}).join('');
     })();
   </script>
 </body>
