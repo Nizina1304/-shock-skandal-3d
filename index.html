@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shock &amp; Skandal — Butik dla Kobiet | Nowości</title>
+  <meta name="description" content="Butik z odzieżą dla Kobiet. Najnowsze trendy modowe. Bluzki • Sukienki • Spódnice • Spodnie • Kurtki • Buty • Torebki. Darmowa wysyłka do paczkomatu od 299,90 zł." />
+  <link rel="icon" type="image/jpeg" href="https://shock-skandal.com/cdn/shop/files/47AB924A-22FA-43D6-9B2E-9E395CE9D95B_a34d821d-7e6f-4142-9750-179d43f29f51.jpg?v=1630588119&width=900" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════ PRELOADER ══════════ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pre-inner">
+      <img src="https://shock-skandal.com/cdn/shop/files/47AB924A-22FA-43D6-9B2E-9E395CE9D95B_a34d821d-7e6f-4142-9750-179d43f29f51.jpg?v=1630588119&width=900" alt="Shock &amp; Skandal" class="pre-logo" />
+      <div class="pre-bar"><span></span></div>
+      <p class="pre-txt">ŁADOWANIE KOLEKCJI…</p>
+    </div>
+  </div>
+
+  <!-- ══════════ SCENA 3D ══════════ -->
+  <canvas id="scene" aria-label="Trójwymiarowa galeria nowości"></canvas>
+
+  <!-- ziarno / winieta -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="site-head" id="top">
+    <a class="brand" href="#top" aria-label="Shock &amp; Skandal — strona główna">
+      <img src="https://shock-skandal.com/cdn/shop/files/47AB924A-22FA-43D6-9B2E-9E395CE9D95B_a34d821d-7e6f-4142-9750-179d43f29f51.jpg?v=1630588119&width=900" alt="Shock &amp; Skandal — Fashion" class="brand-logo" />
+    </a>
+    <nav class="head-nav" aria-label="Menu główne">
+      <a href="#galeria" class="nav-link is-active" data-nav="galeria">Nowości</a>
+      <a href="#kolekcje" class="nav-link" data-nav="kolekcje">Kolekcje</a>
+      <a href="#sale" class="nav-link" data-nav="sale">Wyprzedaż −50%</a>
+      <a href="#info" class="nav-link" data-nav="info">Wysyłka i płatności</a>
+      <a href="#kontakt" class="nav-link" data-nav="kontakt">Kontakt</a>
+    </nav>
+    <a class="head-cta" href="https://shock-skandal.com/collections/nowosci" target="_blank" rel="noopener">SKLEP ONLINE&nbsp;↗</a>
+  </header>
+
+  <!-- pasek ogłoszeń -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>DARMOWA WYSYŁKA DO PACZKOMATU OD 299,90&nbsp;ZŁ</span><i>✦</i>
+      <span>KOLEKCJA EVENT &amp; CHRISTMAS 🥂</span><i>✦</i>
+      <span>NOWOŚCI CO TYDZIEŃ — NOWA DOSTAWA Z WŁOCH 🇮🇹</span><i>✦</i>
+      <span>DARMOWA WYSYŁKA DO PACZKOMATU OD 299,90&nbsp;ZŁ</span><i>✦</i>
+      <span>KOLEKCJA EVENT &amp; CHRISTMAS 🥂</span><i>✦</i>
+      <span>NOWOŚCI CO TYDZIEŃ — NOWA DOSTAWA Z WŁOCH 🇮🇹</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ══════════ HERO (nad sceną 3D) ══════════ -->
+  <section class="hero" id="galeria">
+    <p class="hero-kicker">BUTIK DLA KOBIET · WAŁBRZYCH</p>
+    <h1 class="hero-title">
+      <span class="line"><em>SHOCK</em></span>
+      <span class="line"><em>&amp;</em> SKANDAL</span>
+    </h1>
+    <p class="hero-sub">Nowa kolekcja <strong>EVENT &amp; CHRISTMAS</strong> — przewiń w głąb butika i&nbsp;przejdź się wzdłuż wieszaków.</p>
+    <div class="hero-cue" aria-hidden="true">
+      <span class="cue-mouse"></span>
+      <span class="cue-txt">SCROLLUJ W GŁĄB</span>
+    </div>
+  </section>
+
+  <!-- przestrzeń przewijania podróży 3D -->
+  <div class="gal-space" id="galSpace" aria-hidden="true"></div>
+
+  <!-- wskaźnik postępu 3D -->
+  <aside class="rail" aria-hidden="true">
+    <div class="rail-line"><span class="rail-fill"></span></div>
+    <div class="rail-count"><b id="railNow">01</b><i>/</i><span id="railAll">12</span></div>
+  </aside>
+
+  <!-- panel szczegółów (hover w 3D) -->
+  <div class="peek" id="peek" aria-live="polite">
+    <p class="peek-tag" id="peekTag">NOWOŚĆ</p>
+    <h3 class="peek-name" id="peekName">—</h3>
+    <p class="peek-price" id="peekPrice">—</p>
+    <p class="peek-desc" id="peekDesc">—</p>
+    <p class="peek-hint">KLIKNIJ, ABY ZOBACZYĆ SZCZEGÓŁY</p>
+  </div>
+
+  <!-- ══════════ MODAL PRODUKTU ══════════ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="modal-bg" data-close></div>
+    <div class="modal-card">
+      <button class="modal-x" data-close aria-label="Zamknij">✕</button>
+      <div class="modal-media"><img id="mImg" src="" alt="" /></div>
+      <div class="modal-body">
+        <p class="peek-tag" id="mTag">NOWOŚĆ · EVENT &amp; CHRISTMAS</p>
+        <h3 id="mName" class="modal-name">—</h3>
+        <p class="modal-price" id="mPrice">—</p>
+        <p class="modal-desc" id="mDesc">—</p>
+        <div class="modal-row"><span class="modal-lbl">ROZMIARY</span><p id="mSizes" class="modal-sizes">—</p></div>
+        <div class="modal-row"><span class="modal-lbl">MATERIAŁ</span><p id="mMat">—</p></div>
+        <div class="modal-row"><span class="modal-lbl">WYSYŁKA</span><p>1–4 dni robocze · paczkomat lub kurier · zwrot 14 dni</p></div>
+        <a class="modal-buy" id="mLink" href="#" target="_blank" rel="noopener">ZOBACZ I KUP W SKLEPIE&nbsp;↗</a>
+        <p class="modal-pay">Przelewy24 · BLIK · Visa · Mastercard · Apple Pay</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ TREŚĆ POD 3D ══════════ -->
+  <main class="page">
+
+    <!-- KOLEKCJE -->
+    <section class="sec sec-collections" id="kolekcje">
+      <div class="sec-head">
+        <p class="sec-kicker">PRZEGLĄDAJ wg KATEGORII</p>
+        <h2 class="sec-title">Kolekcje</h2>
+        <p class="sec-sub">Szeroki asortyment: bluzki • sukienki • spódnice • spodnie • kurtki • t-shirty • bluzy • swetry • kombinezony • buty • torebki</p>
+      </div>
+      <div class="coll-grid" id="collGrid"></div>
+    </section>
+
+    <!-- SALE -->
+    <section class="sec sec-sale" id="sale">
+      <div class="sale-stripe" aria-hidden="true">
+        <div class="ticker-track">
+          <span>WYPRZEDAŻ DO −50%</span><i>✦</i><span>MEGA SALE</span><i>✦</i><span>WYPRZEDAŻ DO −50%</span><i>✦</i><span>MEGA SALE</span><i>✦</i>
+          <span>WYPRZEDAŻ DO −50%</span><i>✦</i><span>MEGA SALE</span><i>✦</i><span>WYPRZEDAŻ DO −50%</span><i>✦</i><span>MEGA SALE</span><i>✦</i>
+        </div>
+      </div>
+      <div class="sec-head">
+        <p class="sec-kicker">OSTATNIE SZTUKI</p>
+        <h2 class="sec-title">Wyprzedaż do <em>−50%</em></h2>
+      </div>
+      <div class="sale-grid" id="saleGrid"></div>
+      <a class="btn-ghost" href="https://shock-skandal.com/collections/sale-do-70" target="_blank" rel="noopener">ZOBACZ CAŁĄ WYPRZEDAŻ ↗</a>
+    </section>
+
+    <!-- INFO -->
+    <section class="sec sec-info" id="info">
+      <div class="sec-head">
+        <p class="sec-kicker">REALIZACJA ZAMÓWIEŃ</p>
+        <h2 class="sec-title">Wysyłka &amp; Płatności</h2>
+      </div>
+      <div class="info-grid">
+        <article class="info-card reveal">
+          <h3>📦 WYSYŁKA</h3>
+          <p>Zamówienia wysyłamy w&nbsp;<strong>1–4 dni robocze</strong>.<br/>Wysyłki kurierskie oraz do paczkomatów.<br/>Darmowa dostawa do paczkomatu od <strong>299,90 zł</strong>.</p>
+          <p class="info-note">ZWROT: 14 dni na zwrot od momentu otrzymania zamówienia.</p>
+        </article>
+        <article class="info-card reveal">
+          <h3>🔒 PŁATNOŚCI</h3>
+          <p>Szybkie i bezpieczne płatności: <strong>Przelewy24, BLIK, Visa, Mastercard, Apple Pay, American Express</strong>.</p>
+          <p class="info-note">Przelew na telefon · Przelew tradycyjny — termin płatności 7 dni.</p>
+        </article>
+        <article class="info-card reveal">
+          <h3>🏦 DANE DO WPŁATY</h3>
+          <p>PKO: 88 1020 5095 0000 5102 0203 4551<br/><strong>SHOCK P. H.</strong><br/>ul. Kusocińskiego 4<br/>58-309 Wałbrzych</p>
+        </article>
+        <article class="info-card reveal" id="kontakt">
+          <h3>☎ KONTAKT</h3>
+          <p>✉ <a href="mailto:info@shock-skandal.com">info@shock-skandal.com</a><br/>✆ <a href="tel:+48728504571">728 504 571</a> · 10.00–17.00 (pn.–pt.)</p>
+          <p class="info-note">Sklepy stacjonarne — Wałbrzych, ul. Kusocińskiego 4</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-foot">
+      <img src="https://shock-skandal.com/cdn/shop/files/47AB924A-22FA-43D6-9B2E-9E395CE9D95B_a34d821d-7e6f-4142-9750-179d43f29f51.jpg?v=1630588119&width=900" alt="Shock &amp; Skandal — Fashion" class="foot-logo" />
+      <p class="foot-claim">Butik z odzieżą dla Kobiet · Najnowsze trendy modowe</p>
+      <nav class="foot-nav">
+        <a href="https://shock-skandal.com/collections/nowosci" target="_blank" rel="noopener">Nowości</a>
+        <a href="https://shock-skandal.com/collections" target="_blank" rel="noopener">Wszystkie kolekcje</a>
+        <a href="https://shock-skandal.com/policies/refund-policy" target="_blank" rel="noopener">Zwroty i reklamacje</a>
+        <a href="https://shock-skandal.com/policies/privacy-policy" target="_blank" rel="noopener">Polityka prywatności</a>
+        <a href="https://shock-skandal.com/policies/terms-of-service" target="_blank" rel="noopener">Regulamin sklepu</a>
+      </nav>
+      <p class="foot-copy">© <span id="year"></span> Shock &amp; Skandal · SHOCK P.H. · 58-309 Wałbrzych · Projekt koncepcyjny 3D</p>
+    </footer>
+  </main>
+
+  <!-- kursor -->
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- dane produktów (przepisane ze shock-skandal.com/collections/nowosci) -->
+  <script src="js/data.js"></script>
+
+  <!-- Three.js -->
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // siatki DOM (kolekcje + sale) — bez zależności od modułu
+    (function(){
+      const coll = [
+        {t:'Sukienki', e:'👗', u:'https://shock-skandal.com/collections/sukienki', d:'Satyna, tiul, wieczorowe i na co dzień'},
+        {t:'Buty', e:'👠', u:'https://shock-skandal.com/collections/buty', d:'Kozaki, szpilki, mokasyny'},
+        {t:'Jeansy', e:'👖', u:'https://shock-skandal.com/collections/jeansy', d:'Mom fit, baggy, banana'},
+        {t:'Swetry', e:'🧶', u:'https://shock-skandal.com/collections/swetry', d:'Ciepłe swetry i swetry rozpinane'},
+        {t:'Kurtki', e:'🧥', u:'https://shock-skandal.com/collections/kurtki', d:'Jesienne i zimowe, z futerkiem'},
+        {t:'Spódnice', e:'🩰', u:'https://shock-skandal.com/collections/spodnice', d:'Atlasowe, z dżetami, eko skóra'},
+        {t:'Topy | Body', e:'🖤', u:'https://shock-skandal.com/collections/topy-body', d:'Tiulowe body i bluzki'},
+        {t:'Torebki', e:'👜', u:'https://shock-skandal.com/collections/torebki', d:'Na wieczór i na co dzień'}
+      ];
+      document.getElementById('collGrid').innerHTML = coll.map((c,i)=>`
+        <a class="coll-card reveal" href="${c.u}" target="_blank" rel="noopener" style="--d:${i*0.06}s">
+          <span class="coll-emoji">${c.e}</span>
+          <span class="coll-name">${c.t}</span>
+          <span class="coll-desc">${c.d}</span>
+          <span class="coll-go">ZOBACZ ↗</span>
+        </a>`).join('');
+
+      const sale = [
+        {t:'Spodnie jeansowe MOM FIT RIFFE / NIEBIESKIE', w:'139,90 zł', n:'99,90 zł'},
+        {t:'Spodnie jeansowe MOM FIT RAVAL / KREMOWE', w:'149,90 zł', n:'89,90 zł'},
+        {t:'Spodnie jeansowe MOM FIT HUSH / JASNOBEŻOWE', w:'119,90 zł', n:'69,90 zł'},
+        {t:'Spodnie jeansowe BANANA FIT MIAS / NIEBIESKIE', w:'139,90 zł', n:'89,90 zł'},
+        {t:'Spodnie jeansowe BAGGY FIT DORY / NIEBIESKIE', w:'129,90 zł', n:'79,90 zł'},
+        {t:'Mokasyny z eko zamszu SWANN / KHAKI', w:'109,90 zł', n:'65,90 zł'},
+        {t:'Spodnie WIDE LEG LEVIN / CZARNE', w:'109,90 zł', n:'65,90 zł'},
+        {t:'Spodnie jeansowe BANANA FIT COMO / NIEBIESKIE', w:'149,90 zł', n:'89,90 zł'}
+      ];
+      document.getElementById('saleGrid').innerHTML = sale.map((s,i)=>{
+        const n=parseFloat(s.n.replace(',','.')), w=parseFloat(s.w.replace(',','.'));
+        const off=Math.round((1-n/w)*100);
+        return `<a class="sale-card reveal" href="https://shock-skandal.com/collections/wyprzedaz-do-50" target="_blank" rel="noopener" style="--d:${i*0.05}s">
+          <span class="sale-off">−${off}%</span>
+          <span class="sale-name">${s.t}</span>
+          <span class="sale-prices"><s>${s.w}</s><b>${s.n}</b></span>
+          <span class="sale-badge">SALE</span>
+        </a>`}).join('');
+    })();
+  </script>
+</body>
+</html>
